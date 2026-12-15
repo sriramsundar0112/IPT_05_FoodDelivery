@@ -5,8 +5,7 @@ export const StoreContext = createContext(null);
 
 const StoreContextProvider = (props) => {
 
-    const url = window.APP_CONFIG.BACKEND_URL;
-  
+    const url = import.meta.env.VITE_BACKEND_URL
     const [food_list, setFoodList] = useState([]);
     const [cartItems, setCartItems] = useState({});
     const [token, setToken] = useState("")
@@ -49,7 +48,6 @@ const StoreContextProvider = (props) => {
     }
 
     const fetchFoodList = async () => {
-       
         const response = await axios.get(url + "/api/food/list");
         setFoodList(response.data.data)
     }
@@ -70,7 +68,6 @@ const StoreContextProvider = (props) => {
         loadData()
     }, [])
 
- 
     const contextValue = {
         url,
         food_list,
@@ -86,7 +83,7 @@ const StoreContextProvider = (props) => {
         currency,
         deliveryCharge
     };
-    
+
     return (
         <StoreContext.Provider value={contextValue}>
             {props.children}

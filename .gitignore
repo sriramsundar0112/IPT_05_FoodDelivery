@@ -23,9 +23,3 @@ dist-ssr
 *.sln
 *.sw?
 *Zone.Identifier
-
-# Environment Files
-env
-*.env
-
- docker-compose_Local.yml
